@@ -1,68 +1,126 @@
+"use client"
+
 import Image from 'next/image'
 import Link from 'next/link'
+import * as React from "react"
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { BUY_LINK } from '@/lib/shopify'
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from "@/components/ui/carousel"
+import Autoplay from "embla-carousel-autoplay"
+
+// 模拟多张图/视频数据
+const slides = [
+    {
+        type: 'image',
+        src: '/images/hero-bag.jpg',
+        alt: 'Doll Charm on Designer Bag'
+    },
+    {
+        type: 'video',
+        // 这里暂时用一个图片占位，实际换成你的 mp4 路径即可
+        src: '/images/hero-bag.jpg',
+        alt: 'Product Details Video'
+    },
+    {
+        type: 'image',
+        src: '/images/hero-doll.png',
+        alt: 'Close up details'
+    }
+]
 
 export function Hero() {
+    // 自动播放插件
+    const plugin = React.useRef(
+        Autoplay({ delay: 4000, stopOnInteraction: true })
+    )
+
     return (
-        <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-slate-50 to-white">
-            <div className="container px-4 md:px-6 mx-auto">
-                <div className="grid gap-12 lg:grid-cols-2 items-center">
-                    <div className="flex flex-col justify-center space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                        <div className="space-y-4">
-                            <Badge variant="secondary" className="w-fit text-sm py-1 px-4 bg-orange-100 text-orange-800 hover:bg-orange-200 border-none">
-                                Limited Edition Craftsmanship
-                            </Badge>
-                            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-slate-900">
-                                Handcrafted <span className="text-orange-600">Luxury</span> for Your Handbag
-                            </h1>
-                            <p className="max-w-[600px] text-gray-600 md:text-xl leading-relaxed">
-                                Elevate your daily style with our Curly Collection Doll Charm.
-                                A masterpiece requiring 3+ hours of meticulous handiwork, featuring real mink fur
-                                and eternal flower accents.
-                            </p>
-                        </div>
+        <section className="relative min-h-[90vh] flex items-center bg-[#F5F5F0] overflow-hidden">
+            <div className="container px-4 md:px-6 mx-auto pt-20 md:pt-0">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
-                        <div className="flex flex-col sm:flex-row gap-4">
-                            <Button asChild size="lg" className="px-8 rounded-full text-lg h-14 shadow-lg hover:shadow-xl transition-all bg-black hover:bg-slate-800">
-                                <Link href="https://rarevisual.com/products/doll-bag-charm-keychain-handcrafted">
-                                    Shop Now
-                                </Link>
-                            </Button>
-                            <Button variant="outline" size="lg" asChild className="px-8 rounded-full text-lg h-14">
-                                <Link href="#gallery">
-                                    View Gallery
-                                </Link>
-                            </Button>
-                        </div>
+                    {/* Carousel Side (Mobile: Order 1) */}
+                    <div className="order-1 lg:order-2 w-full max-w-md mx-auto relative group">
+                        {/* 装饰边框 */}
+                        <div className="absolute inset-4 border border-black/5 z-0 translate-x-4 translate-y-4 hidden md:block" />
 
-                        <div className="flex items-center gap-4 pt-4">
-                            <div className="flex -space-x-3">
-                                {['A', 'J', 'M', 'S'].map((initial, i) => (
-                                    <Avatar key={i} className="border-2 border-white w-10 h-10">
-                                        <AvatarFallback className="bg-slate-200 text-xs text-slate-600 font-bold">{initial}</AvatarFallback>
-                                    </Avatar>
+                        <Carousel
+                            plugins={[plugin.current]}
+                            className="w-full relative z-10 bg-white shadow-xl"
+                            onMouseEnter={plugin.current.stop}
+                            onMouseLeave={plugin.current.reset}
+                        >
+                            <CarouselContent>
+                                {slides.map((slide, index) => (
+                                    <CarouselItem key={index}>
+                                        <div className="aspect-[4/5] relative w-full overflow-hidden">
+                                            {slide.type === 'video' ? (
+                                                // 视频播放器占位
+                                                <div className="w-full h-full bg-slate-100 flex items-center justify-center relative">
+                                                    <Image
+                                                        src={slide.src}
+                                                        alt={slide.alt}
+                                                        fill
+                                                        className="object-cover opacity-90 blur-sm"
+                                                    />
+                                                    <div className="absolute inset-0 flex items-center justify-center">
+                                                        <div className="w-16 h-16 bg-white/30 backdrop-blur rounded-full flex items-center justify-center">
+                                                            <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[18px] border-l-white border-b-[10px] border-b-transparent ml-1"></div>
+                                                        </div>
+                                                    </div>
+                                                    <span className="absolute bottom-4 left-4 text-white text-xs font-bold tracking-widest uppercase bg-black/20 px-2 py-1 backdrop-blur-md">
+                                                        Video Preview
+                                                    </span>
+                                                </div>
+                                            ) : (
+                                                <Image
+                                                    src={slide.src}
+                                                    alt={slide.alt}
+                                                    fill
+                                                    className="object-cover"
+                                                    priority={index === 0}
+                                                />
+                                            )}
+                                        </div>
+                                    </CarouselItem>
                                 ))}
-                            </div>
-                            <div className="flex flex-col">
-                                <div className="flex text-orange-500 text-sm tracking-wide">★★★★★</div>
-                                <div className="text-sm text-gray-600 font-medium">Loved by 500+ customers</div>
-                            </div>
+                            </CarouselContent>
+                            <CarouselPrevious className="left-4 bg-white/80 border-none hover:bg-white hidden md:flex" />
+                            <CarouselNext className="right-4 bg-white/80 border-none hover:bg-white hidden md:flex" />
+                        </Carousel>
+
+                        <div className="absolute top-8 right-8 bg-white px-3 py-1 text-xs font-bold tracking-widest uppercase z-20 shadow-sm hidden md:block">
+                            Gift Ready
                         </div>
                     </div>
 
-                    <div className="relative mx-auto w-full max-w-[500px] aspect-square lg:order-last">
-                        <div className="absolute inset-0 bg-orange-100 rounded-[3rem] rotate-3 transform scale-95 opacity-50 blur-3xl" />
-                        <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white h-full w-full transform hover:scale-[1.02] transition-transform duration-500">
-                            <Image
-                                src="/images/hero-doll.png"
-                                alt="Handcrafted Doll Bag Charm"
-                                fill
-                                className="object-cover"
-                                priority
-                                sizes="(max-width: 768px) 100vw, 500px"
-                            />
+                    {/* Text Side (Mobile: Order 2) */}
+                    <div className="order-2 lg:order-1 space-y-6 md:space-y-8 text-center lg:text-left max-w-xl mx-auto lg:mx-0 pb-12 lg:pb-0">
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif leading-[1.1] text-slate-900">
+                            A small gift that feels <span className="italic text-slate-600">personal</span>.
+                        </h1>
+                        <p className="text-base md:text-lg text-slate-600 leading-relaxed font-light">
+                            Handcrafted with mink fur & leather. The perfect "little something" that adds personality to her everyday carry.
+                        </p>
+
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                            <Button asChild size="lg" className="bg-slate-900 text-white rounded-none w-full sm:w-auto px-8 py-6 text-lg tracking-wide hover:bg-slate-800">
+                                <Link href={BUY_LINK}>
+                                    🎁 Send a Gift
+                                </Link>
+                            </Button>
+                        </div>
+
+                        <div className="flex items-center justify-center lg:justify-start gap-6 text-[10px] md:text-xs uppercase tracking-widest text-slate-500">
+                            <span className="flex items-center gap-2">✓ Handmade</span>
+                            <span className="flex items-center gap-2">✓ Premium Box</span>
+                            <span className="flex items-center gap-2">✓ Fast Ship</span>
                         </div>
                     </div>
                 </div>

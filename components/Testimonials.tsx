@@ -1,65 +1,87 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
+"use client"
 
-const testimonials = [
+import * as React from "react"
+import { Star } from "lucide-react"
+
+// 这里模拟一些 Judge.me 风格的评价数据
+const reviews = [
     {
-        name: "Sarah M.",
-        role: "Verified Buyer",
-        content: "The keychain looks exactly like the picture. The material is soft and the plushie is cute too! Good product and the delivery was great too.",
-        rating: 5
+        id: 1,
+        author: "Sarah M.",
+        date: "10/12/2025",
+        title: "Absolutely adorable!",
+        body: "Purchased this for my sister's birthday and she hasn't taken it off her bag since. The packaging was stunning too.",
+        images: []
     },
     {
-        name: "Jessica K.",
-        role: "Verified Buyer",
-        content: "Super cute and well made! Stronger than I was anticipating. It holds my keys securely while looking amazing on my bag.",
-        rating: 5
+        id: 2,
+        author: "Jennifer L.",
+        date: "09/05/2025",
+        title: "High quality",
+        body: "I was worried the fur might look cheap but it's very soft and premium. Matches my LV bag perfectly.",
+        images: [] // 在这里可以放 buyer show 图片
     },
     {
-        name: "Emily R.",
-        role: "Verified Buyer",
-        content: "Such a charming handmade piece 💕 The stitching is neat, and it has that cozy crochet texture. I’ve bought many charms before but this one feels truly special.",
-        rating: 5
-    },
-    {
-        name: "Chloe D.",
-        role: "Verified Buyer",
-        content: "Chic, well-made, and the color palette is perfect. The black bunny is my favorite detail. Highly recommend!",
-        rating: 5
+        id: 3,
+        author: "Amanda K.",
+        date: "08/22/2025",
+        title: "Worth the wait",
+        body: "Handmade takes time but totally worth it. The details on the doll are incredible.",
+        images: []
     }
 ]
 
 export function Testimonials() {
     return (
-        <section id="reviews" className="py-24 bg-slate-50">
-            <div className="container px-4 md:px-6 mx-auto">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-center mb-16 text-slate-900">What Our Customers Say</h2>
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-                    {testimonials.map((t, i) => (
-                        <Card key={i} className="bg-white border-none shadow-sm hover:shadow-md transition-shadow">
-                            <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-                                <Avatar>
-                                    <AvatarFallback className="bg-orange-100 text-orange-700 font-medium">
-                                        {t.name.split(' ').map(n => n[0]).join('')}
-                                    </AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <div className="font-semibold text-sm">{t.name}</div>
-                                    <Badge variant="secondary" className="text-[10px] px-1 py-0 h-5 bg-green-100 text-green-700 hover:bg-green-100">
-                                        {t.role}
-                                    </Badge>
+        <section className="py-16 bg-white border-t border-slate-100">
+            <div className="container px-4 mx-auto max-w-3xl">
+                {/* Header mimicking Judge.me */}
+                <div className="text-center space-y-2 mb-10">
+                    <h2 className="text-2xl font-serif text-slate-900">Customer Reviews</h2>
+                    <div className="flex items-center justify-center gap-2">
+                        <div className="flex text-[#FFD700]">
+                            {[1, 2, 3, 4, 5].map(i => (
+                                <Star key={i} className="w-5 h-5 fill-current" />
+                            ))}
+                        </div>
+                        <span className="text-sm text-slate-500">Based on 45 reviews</span>
+                    </div>
+                    {/* If you have the Judge.me widget code, you would insert it here using <div dangerouslySetInnerHTML /> */}
+                </div>
+
+                {/* Review List */}
+                <div className="space-y-8">
+                    {reviews.map((review) => (
+                        <div key={review.id} className="border-b border-slate-100 pb-8 last:border-0">
+                            <div className="flex justify-between items-start mb-2">
+                                <div className="flex items-center gap-2">
+                                    <div className="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center text-xs font-bold text-slate-500">
+                                        {review.author[0]}
+                                    </div>
+                                    <div>
+                                        <div className="text-sm font-bold text-slate-900">{review.author}</div>
+                                        <div className="flex text-[#FFD700] text-xs">
+                                            {[1, 2, 3, 4, 5].map(i => (
+                                                <Star key={i} className="w-3 h-3 fill-current" />
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
-                            </CardHeader>
-                            <CardContent className="space-y-2">
-                                <div className="flex text-orange-400 text-xs">
-                                    {Array(t.rating).fill(null).map((_, i) => (
-                                        <span key={i}>★</span>
-                                    ))}
-                                </div>
-                                <p className="text-sm text-gray-600 leading-relaxed">"{t.content}"</p>
-                            </CardContent>
-                        </Card>
+                                <span className="text-xs text-slate-400">{review.date}</span>
+                            </div>
+
+                            <h3 className="font-bold text-sm text-slate-900 mb-1">{review.title}</h3>
+                            <p className="text-sm text-slate-600 leading-relaxed">
+                                {review.body}
+                            </p>
+                        </div>
                     ))}
+                </div>
+
+                <div className="text-center mt-8">
+                    <button className="text-sm text-slate-500 underline hover:text-slate-900 transition-colors">
+                        Load More Reviews
+                    </button>
                 </div>
             </div>
         </section>
