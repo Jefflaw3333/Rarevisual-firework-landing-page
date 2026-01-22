@@ -94,35 +94,35 @@ export function ConversionHero() {
 
                         {/* 5. Primary CTA */}
                         <div className="space-y-3 mb-8">
-                            <Button asChild size="lg" className="w-full h-14 text-lg font-bold bg-black text-white hover:bg-gray-800 rounded-full shadow-xl transition-transform hover:scale-[1.01]">
+                            <Button asChild size="lg" className="w-full h-16 text-xl font-bold font-sans bg-black text-white hover:bg-gray-800 rounded-none uppercase tracking-[0.2em] shadow-xl transition-all hover:scale-[1.01]">
                                 <Link href="https://rarevisual.com/cart/43976520794252:1">
-                                    Add to Cart - $37.00
+                                    BUY NOW
                                 </Link>
                             </Button>
-                            <p className="text-center text-xs text-gray-400">
-                                30-Day Returns
+                            <p className="text-center text-xs text-gray-400 mt-3">
+                                Free Shipping & 30-Day Returns
                             </p>
                         </div>
 
                         {/* 6. Trust Badges */}
-                        <div className="grid grid-cols-3 gap-4 py-6 border-t border-gray-100">
-                            <div className="flex flex-col items-center text-center gap-2">
-                                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center">
-                                    <Truck className="w-5 h-5 text-gray-600" />
+                        <div className="grid grid-cols-3 gap-6 py-8 border-t border-gray-100">
+                            <div className="flex flex-col items-center text-center gap-3">
+                                <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center mb-1">
+                                    <Truck className="w-6 h-6 text-black" />
                                 </div>
-                                <span className="text-xs font-semibold">Fast Shipping</span>
+                                <span className="text-sm font-medium text-gray-900">Fast Shipping</span>
                             </div>
-                            <div className="flex flex-col items-center text-center gap-2">
-                                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center">
-                                    <ShieldCheck className="w-5 h-5 text-gray-600" />
+                            <div className="flex flex-col items-center text-center gap-3">
+                                <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center mb-1">
+                                    <ShieldCheck className="w-6 h-6 text-black" />
                                 </div>
-                                <span className="text-xs font-semibold">Lifetime Quality</span>
+                                <span className="text-sm font-medium text-gray-900">Lifetime Quality</span>
                             </div>
-                            <div className="flex flex-col items-center text-center gap-2">
-                                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center">
-                                    <Star className="w-5 h-5 text-gray-600" />
+                            <div className="flex flex-col items-center text-center gap-3">
+                                <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center mb-1">
+                                    <Star className="w-6 h-6 text-black" />
                                 </div>
-                                <span className="text-xs font-semibold">Top Rated</span>
+                                <span className="text-sm font-medium text-gray-900">Top Rated</span>
                             </div>
                         </div>
 
