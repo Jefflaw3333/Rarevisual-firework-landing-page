@@ -22,10 +22,11 @@ export function ConversionHero() {
                             </span>
                             <Image
                                 src={activeImage}
-                                alt="Firework Earrings"
+                                alt="Firework Pearl Adjustable Earrings - 3D Design"
                                 fill
                                 className="object-cover transition-opacity duration-300"
                                 priority // Important for LCP
+                                sizes="(max-width: 1024px) 100vw, 50vw"
                             />
                         </div>
                         <div className="grid grid-cols-4 gap-4">
@@ -35,7 +36,13 @@ export function ConversionHero() {
                                     onClick={() => setActiveImage(img)}
                                     className={`relative aspect-square rounded-lg overflow-hidden border cursor-pointer transition-all hover:opacity-80 ${activeImage === img ? 'border-black ring-1 ring-black' : 'border-gray-200'}`}
                                 >
-                                    <Image src={img} alt={`View ${i}`} fill className="object-cover" />
+                                    <Image
+                                        src={img}
+                                        alt={`View angle ${i + 1}`}
+                                        fill
+                                        className="object-cover"
+                                        sizes="(max-width: 1024px) 25vw, 15vw"
+                                    />
                                 </div>
                             ))}
                         </div>

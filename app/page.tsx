@@ -4,6 +4,17 @@ import { ComparisonTable } from '@/components/firework/ComparisonTable'
 import { StickyCheckout } from '@/components/firework/StickyCheckout'
 import { ReviewTicker } from '@/components/ReviewTicker' // Reusing the ticker components
 import { FeatureDetails } from '@/components/firework/FeatureDetails'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+    title: 'Firework Pearl Adjustable Earrings | Rare Visual',
+    description: 'Ignite your style with our best-selling Firework Pearl Earrings. 3D adjustable wire structure, hypoallergenic, and lightweight. Shop the original design.',
+    openGraph: {
+        title: 'Firework Pearl Adjustable Earrings - Rare Visual',
+        description: 'The viral 3D adjustable earrings that ignite your look. Shop now.',
+        images: ['https://cdn.shopify.com/s/files/1/0664/6366/2284/files/IMG_4413.jpg?v=1733246815'],
+    },
+}
 
 export default function Home() {
     return (
